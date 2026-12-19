@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Name Frequency Calculator</title>
+  <title>Name & Chakra Frequency Calculator</title>
   <style>
     :root {
       --bg-1: #0f172a;
@@ -45,7 +45,7 @@
 
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       background: var(--card-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -57,14 +57,8 @@
     }
 
     @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     header {
@@ -90,7 +84,7 @@
     .input-group {
       display: flex;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
     }
 
@@ -140,9 +134,19 @@
       transform: translateY(0);
     }
 
+    .error-msg {
+      color: #fca5a5;
+      text-align: center;
+      font-size: 0.95rem;
+      margin-top: -10px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
     .result-section {
       display: none;
       animation: fadeInUp 0.45s ease;
+      margin-bottom: 28px;
     }
 
     .result-section.visible {
@@ -163,7 +167,7 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       justify-content: center;
     }
 
@@ -172,7 +176,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       padding: 12px 16px;
-      min-width: 72px;
+      min-width: 70px;
       text-align: center;
       opacity: 0;
       transform: translateY(14px) scale(0.9);
@@ -210,10 +214,7 @@
     }
 
     @keyframes popIn {
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .formula-bar {
@@ -223,7 +224,7 @@
       text-align: center;
       font-size: 0.92rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       word-break: break-word;
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -268,17 +269,108 @@
       line-height: 1.1;
     }
 
-    .error-msg {
-      color: #fca5a5;
-      text-align: center;
-      font-size: 0.95rem;
-      margin-top: -12px;
-      margin-bottom: 16px;
-      display: none;
+    .chakra-match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
     }
 
+    .chakra-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    /* Chakra Table */
+    .chakra-section {
+      margin-top: 24px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    table.chakra-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    table.chakra-table th {
+      padding: 13px 16px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    table.chakra-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    table.chakra-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.chakra-table tbody tr {
+      transition: transform 0.25s, background 0.3s, box-shadow 0.3s;
+    }
+
+    table.chakra-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    table.chakra-table tbody tr.active-chakra {
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: inset 4px 0 0 var(--row-color, var(--accent));
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { background: rgba(56, 189, 248, 0.14); }
+      50% { background: rgba(168, 85, 247, 0.24); }
+    }
+
+    .chakra-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .match-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-left: 6px;
+    }
+
+    /* Toggle Alphabet Chart */
     .table-toggle {
-      margin-top: 26px;
+      margin-top: 22px;
       text-align: center;
     }
 
@@ -307,7 +399,7 @@
 
     .freq-table-wrap.open {
       max-height: 600px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .freq-grid {
@@ -334,24 +426,18 @@
     }
 
     @media (max-width: 480px) {
-      .container {
-        padding: 26px 18px;
-      }
-      button.calc-btn {
-        width: 100%;
-      }
-      .letter-card {
-        min-width: 60px;
-        padding: 10px 12px;
-      }
+      .container { padding: 26px 16px; }
+      button.calc-btn { width: 100%; }
+      .letter-card { min-width: 60px; padding: 10px 12px; }
+      table.chakra-table th, table.chakra-table td { padding: 10px 12px; font-size: 0.88rem; }
     }
   </style>
 </head>
 <body>
   <main class="container">
     <header>
-      <h1>Alphabet Frequency Calculator</h1>
-      <p class="subtitle">Enter any name to calculate the sum of its letter frequencies</p>
+      <h1>Name & Chakra Frequency Calculator</h1>
+      <p class="subtitle">Enter any name to add its letter frequencies and match it with the Chakra Frequency Table</p>
     </header>
 
     <form class="input-group" id="nameForm">
@@ -375,6 +461,23 @@
       <div class="total-box">
         <div class="total-label">Total Frequency Score</div>
         <div class="total-value" id="totalValue">0.00</div>
+        <div class="chakra-match-badge" id="chakraMatchBadge"></div>
+      </div>
+    </section>
+
+    <section class="chakra-section">
+      <p class="section-label">Chakra Frequency Table</p>
+      <div class="table-wrap">
+        <table class="chakra-table">
+          <thead>
+            <tr>
+              <th>S.No.</th>
+              <th>Chakra</th>
+              <th>Frequency</th>
+            </tr>
+          </thead>
+          <tbody id="chakraTableBody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -399,6 +502,16 @@
       Z: 1.39
     };
 
+    const CHAKRAS = [
+      { sno: 1, name: 'Crown Chakra',        freq: 768, color: '#c084fc' },
+      { sno: 2, name: 'Third Eye Chakra',    freq: 720, color: '#818cf8' },
+      { sno: 3, name: 'Throat Chakra',       freq: 672, color: '#38bdf8' },
+      { sno: 4, name: 'Heart Chakra',        freq: 594, color: '#4ade80' },
+      { sno: 5, name: 'Solar Plexus Chakra', freq: 528, color: '#facc15' },
+      { sno: 6, name: 'Sacral Chakra',       freq: 480, color: '#fb923c' },
+      { sno: 7, name: 'Root Chakra',         freq: 432, color: '#f87171' }
+    ];
+
     const form = document.getElementById('nameForm');
     const nameInput = document.getElementById('nameInput');
     const errorMsg = document.getElementById('errorMsg');
@@ -406,11 +519,37 @@
     const letterGrid = document.getElementById('letterGrid');
     const formulaBar = document.getElementById('formulaBar');
     const totalValueEl = document.getElementById('totalValue');
+    const chakraMatchBadge = document.getElementById('chakraMatchBadge');
+    const chakraTableBody = document.getElementById('chakraTableBody');
     const toggleTableBtn = document.getElementById('toggleTableBtn');
     const freqTableWrap = document.getElementById('freqTableWrap');
     const freqGrid = document.getElementById('freqGrid');
 
-    // Populate reference chart
+    // Render Chakra Table
+    function renderChakraTable(activeSno = null) {
+      chakraTableBody.innerHTML = '';
+      CHAKRAS.forEach((c) => {
+        const tr = document.createElement('tr');
+        tr.style.setProperty('--row-color', c.color);
+        if (c.sno === activeSno) tr.classList.add('active-chakra');
+
+        const badge = c.sno === activeSno ? '<span class="match-tag">Closest Match</span>' : '';
+        tr.innerHTML = `
+          <td>${c.sno}</td>
+          <td>
+            <span class="chakra-name-cell">
+              <span class="chakra-dot" style="background:${c.color}; color:${c.color};"></span>
+              ${c.name}${badge}
+            </span>
+          </td>
+          <td>${c.freq} Hz</td>
+        `;
+        chakraTableBody.appendChild(tr);
+      });
+    }
+    renderChakraTable();
+
+    // Render Alphabet Reference Chart
     Object.entries(FREQUENCY).forEach(([letter, value]) => {
       const item = document.createElement('div');
       item.className = 'freq-item';
@@ -425,13 +564,20 @@
         : 'Show Alphabet Frequency Chart';
     });
 
+    function getClosestChakra(total) {
+      return CHAKRAS.reduce((closest, curr) => {
+        return Math.abs(curr.freq - total) < Math.abs(closest.freq - total)
+          ? curr
+          : closest;
+      });
+    }
+
     function animateTotal(target) {
       const duration = 700;
       const startTime = performance.now();
 
       function update(now) {
         const progress = Math.min((now - startTime) / duration, 1);
-        // Ease-out cubic
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = target * eased;
         totalValueEl.textContent = current.toFixed(2);
@@ -453,6 +599,7 @@
       if (!letters || letters.length === 0) {
         errorMsg.style.display = 'block';
         resultSection.classList.remove('visible');
+        renderChakraTable();
         return;
       }
 
@@ -485,9 +632,16 @@
         }
       });
 
+      const matched = getClosestChakra(total);
+      chakraMatchBadge.innerHTML = `
+        <span class="chakra-dot" style="background:${matched.color}; color:${matched.color};"></span>
+        Nearest Chakra: ${matched.name} (${matched.freq} Hz)
+      `;
+
       formulaBar.textContent = `${values.join(' + ')} = ${total.toFixed(2)}`;
       resultSection.classList.add('visible');
       animateTotal(total);
+      renderChakraTable(matched.sno);
     });
   </script>
 </body>

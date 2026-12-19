@@ -1,345 +1,494 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Individual Month Cycle Calculator</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Name Frequency Calculator</title>
+  <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #1e1b4b;
+      --bg-3: #312e81;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #ec4899;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f0ff;
-    margin: 0;
-    padding: 20px;
-    color: #29243b;
-}
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      color: var(--text-main);
+      background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), #0c4a6e);
+      background-size: 400% 400%;
+      animation: gradientFlow 12s ease infinite;
+    }
 
-.container {
-    max-width: 650px;
-    margin: auto;
-}
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-.header {
-    background: linear-gradient(135deg, #32116b, #7844b8);
-    color: white;
-    padding: 25px;
-    border-radius: 16px;
-    text-align: center;
-}
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-.header h1 {
-    margin-top: 0;
-    font-size: 25px;
-}
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    margin-top: 18px;
-    box-shadow: 0 4px 15px #00000010;
-}
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
 
-label {
-    display: block;
-    margin-top: 14px;
-    font-weight: bold;
-}
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
 
-input, button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 6px;
-    border: 1px solid #d4cbe8;
-    border-radius: 8px;
-    font-size: 16px;
-}
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
 
-button {
-    background: #6636a5;
-    color: white;
-    border: none;
-    margin-top: 20px;
-    font-weight: bold;
-    cursor: pointer;
-}
+    .input-group {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
 
-button:hover {
-    background: #4c2186;
-}
+    input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--text-main);
+      font-size: 1.05rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+    }
 
-#result {
-    display: none;
-    margin-top: 20px;
-}
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+      transform: translateY(-1px);
+    }
 
-.number {
-    font-size: 48px;
-    text-align: center;
-    color: #6636a5;
-    font-weight: bold;
-}
+    input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
 
-.result-title {
-    text-align: center;
-    font-size: 20px;
-    font-weight: bold;
-}
+    button.calc-btn {
+      padding: 15px 28px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.25s, filter 0.2s;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
 
-.explanation {
-    line-height: 1.8;
-    color: #484052;
-}
+    button.calc-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 12px 26px rgba(168, 85, 247, 0.35);
+    }
 
-.note {
-    color: #6c6478;
-    font-size: 13px;
-    line-height: 1.6;
-}
-</style>
+    button.calc-btn:active {
+      transform: translateY(0);
+    }
+
+    .result-section {
+      display: none;
+      animation: fadeInUp 0.45s ease;
+    }
+
+    .result-section.visible {
+      display: block;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .letter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+
+    .letter-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 72px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px) scale(0.9);
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .letter-card:hover {
+      transform: translateY(-4px) scale(1.05);
+      border-color: var(--accent);
+    }
+
+    .letter-char {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .letter-val {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .plus-sign {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: popIn 0.3s ease forwards;
+    }
+
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .formula-bar {
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      word-break: break-word;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .total-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .total-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 2.8s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    .total-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .total-value {
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff, var(--accent), #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      text-align: center;
+      font-size: 0.95rem;
+      margin-top: -12px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .table-toggle {
+      margin-top: 26px;
+      text-align: center;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .freq-table-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease, margin-top 0.35s ease;
+    }
+
+    .freq-table-wrap.open {
+      max-height: 600px;
+      margin-top: 18px;
+    }
+
+    .freq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+      gap: 8px;
+      padding: 4px;
+    }
+
+    .freq-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .freq-item span:first-child {
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 26px 18px;
+      }
+      button.calc-btn {
+        width: 100%;
+      }
+      .letter-card {
+        min-width: 60px;
+        padding: 10px 12px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-<div class="container">
+  <main class="container">
+    <header>
+      <h1>Alphabet Frequency Calculator</h1>
+      <p class="subtitle">Enter any name to calculate the sum of its letter frequencies</p>
+    </header>
 
-<div class="header">
-    <h1>Individual Month Cycle</h1>
-    <p>Discover the numerology interpretation of your current month</p>
-</div>
+    <form class="input-group" id="nameForm">
+      <input
+        type="text"
+        id="nameInput"
+        placeholder="e.g. Ram"
+        autocomplete="off"
+        aria-label="Enter a name"
+      />
+      <button type="submit" class="calc-btn">Calculate</button>
+    </form>
 
-<div class="card">
-    <h2>Enter Your Details</h2>
+    <p class="error-msg" id="errorMsg">Please enter at least one English letter (A–Z).</p>
 
-    <label>Date of Birth</label>
-    <input type="number" id="date" min="1" max="31"
-           placeholder="e.g. 14">
+    <section class="result-section" id="resultSection">
+      <p class="section-label">Letter Breakdown</p>
+      <div class="letter-grid" id="letterGrid"></div>
+      <div class="formula-bar" id="formulaBar"></div>
 
-    <label>Birth Month (1–12)</label>
-    <input type="number" id="birthMonth" min="1" max="12"
-           placeholder="e.g. 9">
+      <div class="total-box">
+        <div class="total-label">Total Frequency Score</div>
+        <div class="total-value" id="totalValue">0.00</div>
+      </div>
+    </section>
 
-    <label>Birth Year</label>
-    <input type="number" id="birthYear" min="1"
-           placeholder="e.g. 1962">
-
-    <label>Current Month (1–12)</label>
-    <input type="number" id="currentMonth" min="1" max="12"
-           placeholder="e.g. 5">
-
-    <label>Months After Last Birthday (0–11)</label>
-    <input type="number" id="elapsed" min="0" max="11"
-           placeholder="e.g. 8">
-
-    <button onclick="calculate()">Calculate My Month Number</button>
-
-    <p class="note">
-        Enter the current month and the number of months elapsed
-        since your most recent birthday.
-    </p>
-
-    <div id="result">
-        <hr>
-        <p id="calculation"></p>
-        <div class="number" id="number"></div>
-        <div class="result-title" id="title"></div>
-        <p class="explanation" id="meaning"></p>
+    <div class="table-toggle">
+      <button type="button" class="toggle-btn" id="toggleTableBtn">
+        Show Alphabet Frequency Chart
+      </button>
     </div>
-</div>
 
-</div>
+    <div class="freq-table-wrap" id="freqTableWrap">
+      <div class="freq-grid" id="freqGrid"></div>
+    </div>
+  </main>
 
-<script>
-const meanings = {
-1: {
-title: "New Beginnings and Leadership",
-text: `This is a good month for new business enterprises,
-new associations and new ideas. Concentrate on buying and
-selling, advertising, publicity and creative work.
+  <script>
+    const FREQUENCY = {
+      A: 43.31, B: 10.56, C: 23.13, D: 17.25, E: 56.88,
+      F: 9.24,  G: 12.59, H: 15.31, I: 38.45, J: 1.00,
+      K: 5.61,  L: 27.98, M: 15.36, N: 33.92, O: 36.51,
+      P: 16.14, Q: 0.19,  R: 38.64, S: 29.23, T: 35.43,
+      U: 18.51, V: 5.13,  W: 6.57,  X: 1.48,  Y: 9.06,
+      Z: 1.39
+    };
 
-Number 1 represents the opening of a new cycle.
-Individual initiative and independence are prominent.
-Leadership and forcefulness can bring success and achievement.
-New friendships may bring pleasure, social success and popularity.
-The new strength arising within you can help revitalize your personality.`
-},
+    const form = document.getElementById('nameForm');
+    const nameInput = document.getElementById('nameInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const resultSection = document.getElementById('resultSection');
+    const letterGrid = document.getElementById('letterGrid');
+    const formulaBar = document.getElementById('formulaBar');
+    const totalValueEl = document.getElementById('totalValue');
+    const toggleTableBtn = document.getElementById('toggleTableBtn');
+    const freqTableWrap = document.getElementById('freqTableWrap');
+    const freqGrid = document.getElementById('freqGrid');
 
-2: {
-title: "Cooperation and Relationships",
-text: `This is a month for cooperation rather than starting
-a completely new project. You may play the role of a
-matchmaker or help reconcile people who have quarrelled.
+    // Populate reference chart
+    Object.entries(FREQUENCY).forEach(([letter, value]) => {
+      const item = document.createElement('div');
+      item.className = 'freq-item';
+      item.innerHTML = `<span>${letter}</span><span>${value.toFixed(2)}</span>`;
+      freqGrid.appendChild(item);
+    });
 
-Keep your temper balanced. A friendship may blossom into
-romance or become a prosperous collaboration. Minor changes
-in your routine may result from suggestions made by others.
+    toggleTableBtn.addEventListener('click', () => {
+      const isOpen = freqTableWrap.classList.toggle('open');
+      toggleTableBtn.textContent = isOpen
+        ? 'Hide Alphabet Frequency Chart'
+        : 'Show Alphabet Frequency Chart';
+    });
 
-You may find it difficult to make up your mind about an
-important issue. If possible, postpone the decision until
-the next month.`
-},
+    function animateTotal(target) {
+      const duration = 700;
+      const startTime = performance.now();
 
-3: {
-title: "Expression, Creativity and Prosperity",
-text: `Be careful not to squander your money, as the temptation
-to gamble or take unnecessary risks may be strong.
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        // Ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        totalValueEl.textContent = current.toFixed(2);
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          totalValueEl.textContent = target.toFixed(2);
+        }
+      }
 
-You may gain prestige as a leader within your group.
-Arts and literature can bring increased pleasure and appreciation.
-Express yourself through words, communication and oratory.
+      requestAnimationFrame(update);
+    }
 
-This month encourages optimism and prosperity. Use your
-creative abilities and communication skills constructively.`
-},
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = nameInput.value.toUpperCase();
+      const letters = raw.match(/[A-Z]/g);
 
-4: {
-title: "Hard Work and Building the Future",
-text: `You have to work hard during this month. Focus on saving,
-planning and building a strong foundation for the future.
-
-Bring out the ideas you have been developing and express them
-now, or prepare a campaign or project that may bear fruit
-in the future.
-
-Patience, discipline and consistent effort are important
-for turning your plans into lasting achievements.`
-},
-
-5: {
-title: "Change and Adjustment",
-text: `This month represents a period of change and adjustment,
-though some changes may be temporary.
-
-Your home situation may experience minor changes.
-Your employment situation may improve if you are ready
-to accept advancement and new responsibilities.
-
-Use your communication skills wisely, especially when
-dealing with higher authorities. Remain flexible and
-make the best of changing circumstances.`
-},
-
-6: {
-title: "Responsibility, Education and Harmony",
-text: `This cycle represents material supply and the lessons
-of responsibility and unselfishness. You may not need to
-worry excessively about your source of income, but you
-may also need to share your resources and fulfil your duties.
-
-Try to enhance the beauty of your surroundings.
-This month is associated with enjoyment through decorative
-arts and appreciation of beauty.
-
-Adopt a realistic and mature attitude towards your tasks.
-Find satisfaction in nature, beauty and the things
-you appreciate in life.`
-},
-
-7: {
-title: "Study, Reflection and Inner Wisdom",
-text: `The serious aspects of life may appeal to you more
-than temporary pleasures during this month.
-
-You may find it easier to study yourself, your friends
-and your surroundings with a calm and objective mind.
-Use this opportunity to evaluate your life and let go
-of things that are no longer worthwhile.
-
-Broaden your field of study. Life, society, customs,
-arts, crafts and vocational subjects can all provide
-valuable lessons. Mystical studies may also interest you,
-and you may enjoy exploring deeper questions about nature.`
-},
-
-8: {
-title: "Power, Achievement and Prosperity",
-text: `Power and energy are associated with the number 8 cycle.
-Take responsibility for the affairs with which you are connected
-and approach your work with confidence and determination.
-
-Make achievement your aim for the month. This is a time
-to demonstrate your abilities and work towards fulfilling
-your potential.
-
-Even during success and prosperity, remember those who
-are less fortunate. Generosity and helping others can make
-your achievements more meaningful.`
-},
-
-9: {
-title: "Completion, Release and New Beginnings",
-text: `This month is associated with letting go of habits,
-thoughts and actions that may be holding back your progress.
-
-Reconnect with people who live far away, as communication
-may bring unexpected opportunities. You may feel drawn
-to spiritual or mystical subjects and deeper self-reflection.
-
-Trust your own judgement when considering personal problems.
-Review what is no longer useful and prepare for the next cycle
-with optimism and confidence.
-
-Treat this as a period of completion, reflection and preparation
-for a fresh beginning.`
-}
-};
-
-function calculate() {
-    const date = Number(document.getElementById("date").value);
-    const birthMonth = Number(document.getElementById("birthMonth").value);
-    const birthYear = Number(document.getElementById("birthYear").value);
-    const currentMonth = Number(document.getElementById("currentMonth").value);
-    const elapsed = Number(document.getElementById("elapsed").value);
-
-    const validDate = new Date(birthYear, birthMonth - 1, date);
-
-    if (
-        !date || !birthMonth || !birthYear ||
-        !currentMonth ||
-        date < 1 || date > 31 ||
-        birthMonth < 1 || birthMonth > 12 ||
-        currentMonth < 1 || currentMonth > 12 ||
-        !Number.isInteger(elapsed) ||
-        elapsed < 0 || elapsed > 11 ||
-        validDate.getFullYear() !== birthYear ||
-        validDate.getMonth() !== birthMonth - 1 ||
-        validDate.getDate() !== date
-    ) {
-        alert("Please enter valid details in all fields.");
+      if (!letters || letters.length === 0) {
+        errorMsg.style.display = 'block';
+        resultSection.classList.remove('visible');
         return;
-    }
+      }
 
-    const total = date + birthMonth + birthYear
-                  + currentMonth + elapsed;
+      errorMsg.style.display = 'none';
+      letterGrid.innerHTML = '';
 
-    let number = total;
+      let total = 0;
+      const values = [];
 
-    while (number > 9) {
-        number = String(number)
-            .split("")
-            .reduce((sum, digit) => sum + Number(digit), 0);
-    }
+      letters.forEach((char, index) => {
+        const val = FREQUENCY[char];
+        total += val;
+        values.push(val.toFixed(2));
 
-    document.getElementById("calculation").innerHTML =
-        "<b>Calculation:</b> " + date + " + " +
-        birthMonth + " + " + birthYear + " + " +
-        currentMonth + " + " + elapsed + " = " + total;
+        const card = document.createElement('div');
+        card.className = 'letter-card';
+        card.style.animationDelay = `${index * 0.09}s`;
+        card.innerHTML = `
+          <span class="letter-char">${char}</span>
+          <span class="letter-val">${val.toFixed(2)}</span>
+        `;
+        letterGrid.appendChild(card);
 
-    document.getElementById("number").textContent = number;
-    document.getElementById("title").textContent =
-        "Individual Month Number " + number +
-        ": " + meanings[number].title;
+        if (index < letters.length - 1) {
+          const plus = document.createElement('span');
+          plus.className = 'plus-sign';
+          plus.textContent = '+';
+          plus.style.animationDelay = `${index * 0.09 + 0.05}s`;
+          letterGrid.appendChild(plus);
+        }
+      });
 
-    document.getElementById("meaning").textContent =
-        meanings[number].text;
-
-    document.getElementById("result").style.display = "block";
-}
-</script>
-
+      formulaBar.textContent = `${values.join(' + ')} = ${total.toFixed(2)}`;
+      resultSection.classList.add('visible');
+      animateTotal(total);
+    });
+  </script>
 </body>
 </html>

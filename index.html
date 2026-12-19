@@ -162,78 +162,11 @@
       font-weight: 600;
     }
 
-    .letter-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 22px;
-      justify-content: center;
-    }
-
-    .letter-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 12px 16px;
-      min-width: 70px;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(14px) scale(0.9);
-      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .letter-card:hover {
-      transform: translateY(-4px) scale(1.05);
-      border-color: var(--accent);
-    }
-
-    .letter-char {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--accent);
-      display: block;
-      line-height: 1.2;
-    }
-
-    .letter-val {
-      font-size: 0.88rem;
-      color: var(--text-main);
-      font-weight: 600;
-      margin-top: 4px;
-      display: block;
-    }
-
-    .plus-sign {
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 1.2rem;
-      opacity: 0;
-      animation: popIn 0.3s ease forwards;
-    }
-
-    @keyframes popIn {
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .formula-bar {
-      background: rgba(15, 23, 42, 0.45);
-      border-radius: 12px;
-      padding: 12px 16px;
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      word-break: break-word;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
     .total-box {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.2));
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 18px;
-      padding: 24px 20px;
+      padding: 28px 20px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -261,7 +194,7 @@
     }
 
     .total-value {
-      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
       font-weight: 900;
       background: linear-gradient(90deg, #fff, var(--accent), #f472b6);
       -webkit-background-clip: text;
@@ -428,7 +361,6 @@
     @media (max-width: 480px) {
       .container { padding: 26px 16px; }
       button.calc-btn { width: 100%; }
-      .letter-card { min-width: 60px; padding: 10px 12px; }
       table.chakra-table th, table.chakra-table td { padding: 10px 12px; font-size: 0.88rem; }
     }
   </style>
@@ -437,7 +369,7 @@
   <main class="container">
     <header>
       <h1>Name & Chakra Frequency Calculator</h1>
-      <p class="subtitle">Enter any name to add its letter frequencies and match it with the Chakra Frequency Table</p>
+      <p class="subtitle">Enter any name to calculate its total frequency and match it with the Chakra Frequency Table</p>
     </header>
 
     <form class="input-group" id="nameForm">
@@ -454,10 +386,6 @@
     <p class="error-msg" id="errorMsg">Please enter at least one English letter (A–Z).</p>
 
     <section class="result-section" id="resultSection">
-      <p class="section-label">Letter Breakdown</p>
-      <div class="letter-grid" id="letterGrid"></div>
-      <div class="formula-bar" id="formulaBar"></div>
-
       <div class="total-box">
         <div class="total-label">Total Frequency Score</div>
         <div class="total-value" id="totalValue">0.00</div>
@@ -516,8 +444,6 @@
     const nameInput = document.getElementById('nameInput');
     const errorMsg = document.getElementById('errorMsg');
     const resultSection = document.getElementById('resultSection');
-    const letterGrid = document.getElementById('letterGrid');
-    const formulaBar = document.getElementById('formulaBar');
     const totalValueEl = document.getElementById('totalValue');
     const chakraMatchBadge = document.getElementById('chakraMatchBadge');
     const chakraTableBody = document.getElementById('chakraTableBody');
@@ -604,41 +530,15 @@
       }
 
       errorMsg.style.display = 'none';
-      letterGrid.innerHTML = '';
 
-      let total = 0;
-      const values = [];
-
-      letters.forEach((char, index) => {
-        const val = FREQUENCY[char];
-        total += val;
-        values.push(val.toFixed(2));
-
-        const card = document.createElement('div');
-        card.className = 'letter-card';
-        card.style.animationDelay = `${index * 0.09}s`;
-        card.innerHTML = `
-          <span class="letter-char">${char}</span>
-          <span class="letter-val">${val.toFixed(2)}</span>
-        `;
-        letterGrid.appendChild(card);
-
-        if (index < letters.length - 1) {
-          const plus = document.createElement('span');
-          plus.className = 'plus-sign';
-          plus.textContent = '+';
-          plus.style.animationDelay = `${index * 0.09 + 0.05}s`;
-          letterGrid.appendChild(plus);
-        }
-      });
-
+      const total = letters.reduce((sum, char) => sum + FREQUENCY[char], 0);
       const matched = getClosestChakra(total);
+
       chakraMatchBadge.innerHTML = `
         <span class="chakra-dot" style="background:${matched.color}; color:${matched.color};"></span>
         Nearest Chakra: ${matched.name} (${matched.freq} Hz)
       `;
 
-      formulaBar.textContent = `${values.join(' + ')} = ${total.toFixed(2)}`;
       resultSection.classList.add('visible');
       animateTotal(total);
       renderChakraTable(matched.sno);

@@ -55,37 +55,28 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .page-nav {
+    .top-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--card-border);
+      justify-content: flex-start;
+      margin-bottom: 20px;
     }
 
-    .page-nav a {
+    .home-btn {
       text-decoration: none;
-      padding: 9px 15px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: #fff;
       border: 1px solid var(--card-border);
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.55);
       transition: all 0.2s;
     }
 
-    .page-nav a:hover {
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .page-nav a.active {
+    .home-btn:hover {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
       border-color: transparent;
+      transform: translateY(-1px);
     }
 
     header {
@@ -204,17 +195,13 @@
 </head>
 <body>
   <main class="container">
-    <nav class="page-nav">
-      <a href="index.html">1. Frequency & Chakras</a>
-      <a href="planes.html">2. Pythagorean & Planes</a>
-      <a href="grid.html">3. 3×3 Grid & Arrows</a>
-      <a href="traits.html">4. Name Traits</a>
-      <a href="alphabet-guide.html" class="active">5. Alphabet Guide</a>
-    </nav>
+    <div class="top-bar">
+      <a href="index.html" class="home-btn">← Home</a>
+    </div>
 
     <header>
       <h1>Alphabet Guide</h1>
-      <p class="subtitle">Enter a name to see the meaning of each letter</p>
+      <p class="subtitle">Enter a name to see the unique letters and their meanings</p>
     </header>
 
     <div class="controls">
@@ -283,10 +270,11 @@
         return;
       }
 
-      localStorage.setItem('numeroName', nameInput.value.trim());
+      const uniqueLetters = [...new Set(letters)];
+
       tableWrap.classList.add('visible');
 
-      tableBody.innerHTML = letters.map(ch => `
+      tableBody.innerHTML = uniqueLetters.map(ch => `
         <tr>
           <td class="alpha-cell">${ch}</td>
           <td class="num-cell"><span class="num-badge">${DATA[ch].no}</span></td>
@@ -296,12 +284,6 @@
     }
 
     nameInput.addEventListener('input', render);
-
-    const saved = localStorage.getItem('numeroName');
-    if (saved) {
-      nameInput.value = saved;
-      render();
-    }
   </script>
 </body>
 </html>

@@ -16,6 +16,7 @@
       --card-border: rgba(255, 255, 255, 0.16);
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
+      --panel-bg: rgba(15, 23, 42, 0.5);
     }
 
     * {
@@ -29,8 +30,8 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 24px 16px;
+      align-items: flex-start;
+      padding: 28px 16px 48px;
       color: var(--text-main);
       background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), #0c4a6e);
       background-size: 400% 400%;
@@ -45,7 +46,7 @@
 
     .container {
       width: 100%;
-      max-width: 760px;
+      max-width: 820px;
       background: var(--card-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -63,7 +64,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     h1 {
@@ -84,7 +85,7 @@
     .input-group {
       display: flex;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
@@ -146,7 +147,7 @@
     .result-section {
       display: none;
       animation: fadeInUp 0.45s ease;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .result-section.visible {
@@ -170,6 +171,7 @@
       text-align: center;
       position: relative;
       overflow: hidden;
+      margin-bottom: 20px;
     }
 
     .total-box::after {
@@ -209,11 +211,18 @@
       margin-top: 14px;
       padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.2);
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-main);
+    }
+
+    .chakra-meta {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .chakra-dot {
@@ -222,11 +231,237 @@
       border-radius: 50%;
       display: inline-block;
       box-shadow: 0 0 10px currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.45);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--panel-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      animation: fadeInUp 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Pythagorean & Planes */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card .k {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-card .v {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .special-note {
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #fef08a;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .planes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .plane-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .plane-card h4 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .strength-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .strength-weak { background: rgba(248, 113, 113, 0.2); color: #fca5a5; }
+    .strength-avg { background: rgba(250, 204, 21, 0.2); color: #fde047; }
+    .strength-strong { background: rgba(74, 222, 128, 0.2); color: #86efac; }
+
+    .plane-card p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* 3x3 Grid & Arrows */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 600px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .pyth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pyth-cell {
+      aspect-ratio: 1 / 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .pyth-cell.has-num {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+    }
+
+    .pyth-cell .cell-nums {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      word-break: break-all;
+      text-align: center;
+    }
+
+    .pyth-cell .cell-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .arrow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .arrow-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .arrow-item strong {
+      color: var(--accent);
+    }
+
+    /* Runes & Repetitions */
+    .rune-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .rune-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .rune-card .rune-head {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .rep-box {
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.5;
     }
 
     /* Chakra Table */
     .chakra-section {
-      margin-top: 24px;
+      margin-top: 26px;
     }
 
     .table-wrap {
@@ -240,31 +475,26 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     table.chakra-table th {
-      padding: 13px 16px;
-      font-size: 0.82rem;
+      padding: 12px 14px;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.06);
       border-bottom: 1px solid var(--card-border);
     }
 
     table.chakra-table td {
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      transition: background 0.3s, color 0.3s;
     }
 
     table.chakra-table tbody tr:last-child td {
       border-bottom: none;
-    }
-
-    table.chakra-table tbody tr {
-      transition: transform 0.25s, background 0.3s, box-shadow 0.3s;
     }
 
     table.chakra-table tbody tr:hover {
@@ -285,20 +515,18 @@
     .chakra-name-cell {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 600;
     }
 
     .match-tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
+      font-size: 0.68rem;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       font-weight: 700;
-      letter-spacing: 0.5px;
       text-transform: uppercase;
-      margin-left: 6px;
     }
 
     /* Toggle Alphabet Chart */
@@ -359,9 +587,9 @@
     }
 
     @media (max-width: 480px) {
-      .container { padding: 26px 16px; }
+      .container { padding: 24px 14px; }
       button.calc-btn { width: 100%; }
-      table.chakra-table th, table.chakra-table td { padding: 10px 12px; font-size: 0.88rem; }
+      table.chakra-table th, table.chakra-table td { padding: 9px 10px; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -369,7 +597,7 @@
   <main class="container">
     <header>
       <h1>Name & Chakra Frequency Calculator</h1>
-      <p class="subtitle">Enter any name to calculate its total frequency and match it with the Chakra Frequency Table</p>
+      <p class="subtitle">Frequency total, Chakra resonance, Pythagorean Planes, 3×3 Grid Arrows & Rune insights</p>
     </header>
 
     <form class="input-group" id="nameForm">
@@ -390,6 +618,31 @@
         <div class="total-label">Total Frequency Score</div>
         <div class="total-value" id="totalValue">0.00</div>
         <div class="chakra-match-badge" id="chakraMatchBadge"></div>
+        <div class="chakra-meta" id="chakraMeta"></div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="planesTab">Pythagorean & Planes</button>
+        <button type="button" class="tab-btn" data-tab="gridTab">3×3 Grid & Arrows</button>
+        <button type="button" class="tab-btn" data-tab="runesTab">Runes & Repetitions</button>
+      </div>
+
+      <div class="tab-panel active" id="planesTab">
+        <div class="summary-strip" id="pythSummary"></div>
+        <div class="special-note" id="specialNote"></div>
+        <div class="planes-grid" id="planesGrid"></div>
+      </div>
+
+      <div class="tab-panel" id="gridTab">
+        <div class="grid-layout">
+          <div class="pyth-grid" id="pythGrid"></div>
+          <div class="arrow-list" id="arrowList"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="runesTab">
+        <div class="rune-grid" id="runeGrid"></div>
+        <div class="rep-box" id="repBox"></div>
       </div>
     </section>
 
@@ -402,6 +655,8 @@
               <th>S.No.</th>
               <th>Chakra</th>
               <th>Frequency</th>
+              <th>Element</th>
+              <th>Associated Lord</th>
             </tr>
           </thead>
           <tbody id="chakraTableBody"></tbody>
@@ -430,14 +685,82 @@
       Z: 1.39
     };
 
+    const PYTHAGOREAN = {
+      A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, I: 9,
+      J: 1, K: 2, L: 3, M: 4, N: 5, O: 6, P: 7, Q: 8, R: 9,
+      S: 1, T: 2, U: 3, V: 4, W: 5, X: 6, Y: 7, Z: 8
+    };
+
     const CHAKRAS = [
-      { sno: 1, name: 'Crown Chakra',        freq: 768, color: '#c084fc' },
-      { sno: 2, name: 'Third Eye Chakra',    freq: 720, color: '#818cf8' },
-      { sno: 3, name: 'Throat Chakra',       freq: 672, color: '#38bdf8' },
-      { sno: 4, name: 'Heart Chakra',        freq: 594, color: '#4ade80' },
-      { sno: 5, name: 'Solar Plexus Chakra', freq: 528, color: '#facc15' },
-      { sno: 6, name: 'Sacral Chakra',       freq: 480, color: '#fb923c' },
-      { sno: 7, name: 'Root Chakra',         freq: 432, color: '#f87171' }
+      { sno: 1, name: 'Crown Chakra',        sanskrit: 'Sahasrara',    freq: 768, element: 'Thought',       lord: 'Lord Shiva / Brahma',                note: 'G / I-My-Ing', color: '#c084fc' },
+      { sno: 2, name: 'Third Eye Chakra',    sanskrit: 'Ajna',         freq: 720, element: 'Light',         lord: 'Lord Shiva',                         note: 'F / Ah-Mah',   color: '#818cf8' },
+      { sno: 3, name: 'Throat Chakra',       sanskrit: 'Vishuddha',    freq: 672, element: 'Ether / Space', lord: 'Sadasiva / Saraswati',               note: 'E / Go-Oh',    color: '#38bdf8' },
+      { sno: 4, name: 'Heart Chakra',        sanskrit: 'Anahata',      freq: 594, element: 'Air',           lord: 'Lord Krishna',                       note: 'D / Eu-You',   color: '#4ade80' },
+      { sno: 5, name: 'Solar Plexus Chakra', sanskrit: 'Manipura',     freq: 528, element: 'Fire',          lord: 'Lord Vishnu / Ram / Durga',          note: 'C / Uuh-Cup',  color: '#facc15' },
+      { sno: 6, name: 'Sacral Chakra',       sanskrit: 'Svadhisthana', freq: 480, element: 'Water',         lord: 'Lord Brahma / Saraswati',            note: 'B / Ee-Me',    color: '#fb923c' },
+      { sno: 7, name: 'Root Chakra',         sanskrit: 'Muladhara',    freq: 432, element: 'Earth',         lord: 'Lord Ganesha',                       note: 'A / Ay-Way',   color: '#f87171' }
+    ];
+
+    const RUNES = {
+      A: { name: 'Ansuz',   meaning: 'Blessing, breath, spiritual strength & inspiration.' },
+      B: { name: 'Berkana', meaning: 'Start, birth, personal & spiritual regeneration.' },
+      C: { name: 'Kenaz',   meaning: 'Clarity, torch, new opening & positive energy.' },
+      D: { name: 'Dagaz',   meaning: 'Day, self-transformation, radical change & breakthrough.' },
+      E: { name: 'Ehwaz',   meaning: 'Change, horse, steady progress & social honor.' },
+      F: { name: 'Fehu',    meaning: 'Good fortune, prosperity & increase in assets.' },
+      G: { name: 'Gebo',    meaning: 'Generosity, gift, partnerships & abundance.' },
+      H: { name: 'Hagalaz', meaning: 'Disruption, unexpected change; stay mindful.' },
+      I: { name: 'Isa',     meaning: 'Ice, barrier, pause for reflection & rejuvenation.' },
+      J: { name: 'Jera',    meaning: 'Harvest, success, culmination of efforts.' },
+      K: { name: 'Kenaz',   meaning: 'Clarity, torch, beacon of hope & initiation.' },
+      L: { name: 'Laguz',   meaning: 'Water, intuition, mystery & subconscious courage.' },
+      M: { name: 'Mannaz',  meaning: 'Humanity, self-awareness & relationships.' },
+      N: { name: 'Nauthiz', meaning: 'Need, limitation & reviewing pending commitments.' },
+      O: { name: 'Othala',  meaning: 'Heritage, legacy, ancestral wisdom & family love.' },
+      P: { name: 'Perthro', meaning: 'Revelation, warmth, creativity & inner luck.' },
+      Q: { name: 'Kenaz',   meaning: 'Clarity, fire, knowledge & initiation.' },
+      R: { name: 'Raido',   meaning: 'Travel, movement & choosing your direction.' },
+      S: { name: 'Sowulo',  meaning: 'Sun, positive energy, harmony & leadership.' },
+      T: { name: 'Teiwaz',  meaning: 'Bravery, authority, purpose & victory.' },
+      U: { name: 'Uruz',    meaning: 'Strength, speed & spiritual/physical power.' },
+      V: { name: 'Fehu',    meaning: 'Prosperity, nourishment & dream fulfillment.' },
+      W: { name: 'Wunjo',   meaning: 'Joy, gain through diligence & bliss.' },
+      X: { name: 'Algiz',   meaning: 'Shelter, protection & retaining gains.' },
+      Y: { name: 'Eihwaz',  meaning: 'Transformation, ambition & overcoming hurdles.' },
+      Z: { name: 'Algiz',   meaning: 'Protection, healing & spiritual shelter.' }
+    };
+
+    const REPETITION_GROUPS = [
+      { letters: ['A','I','J','Y','Q'], text: 'Courageous, original, domineering & strong-headed; recognition and business progress.' },
+      { letters: ['B','R','K'],         text: 'Sensitive, emotional, musical & artistic; helpful, tactful and patient.' },
+      { letters: ['C','G','S','L'],     text: 'Imaginative, expressive & talented in art/writing/business; guard against scattered energy.' },
+      { letters: ['D','M','T'],         text: 'Hardworking, focused on business, finances, property & family responsibilities.' },
+      { letters: ['E','N','H','X'],     text: 'Strong in legal, public work & sales; balance lifestyle if repeated 7+ times.' },
+      { letters: ['V','U','W'],         text: 'Artistic, humanitarian, responsible & sociable; travel and community love.' },
+      { letters: ['O','Z'],             text: 'Contemplative, research-oriented, meditative & prefers solitude.' },
+      { letters: ['F','P'],             text: 'Sharpens business acumen, power & position; mindful of expenses and property dealings.' }
+    ];
+
+    const ARROWS = [
+      { nums: [3,5,7], name: 'Arrow of Organization (Spirituality)', desc: 'Empathetic, faithful, loyal & capable in self-management and persuasion.' },
+      { nums: [1,5,9], name: 'Arrow of Determination',               desc: 'Ambitious, persistent go-getter with strong communication energy.' },
+      { nums: [1,4,7], name: 'Arrow of Practicality',                desc: 'Grounded in material reality, pragmatic and focused on stability.' },
+      { nums: [2,5,8], name: 'Arrow of Emotion',                     desc: 'Warm, nurturing, emotionally expressive with performing arts talent.' },
+      { nums: [3,6,9], name: 'Arrow of Creativity / Fantasy',        desc: 'Smart, intellectual dreamer; turn imagination into focused action.' },
+      { nums: [1,2,3], name: 'Arrow of Physical Ability / Art',      desc: 'Detail-oriented planner who values independence, health & artistic hobbies.' },
+      { nums: [4,5,6], name: 'Arrow of Reason',                      desc: 'Remarkable self-control, order, perfectionism & reliability.' },
+      { nums: [7,8,9], name: 'Arrow of Intellect',                   desc: 'Active, fortunate mind drawn to self-training and spiritual depth.' },
+      { nums: [2,4],   name: 'Arrow of Wisdom',                      desc: 'Smart and resourceful mind blending logic (4) with intuition (2).' },
+      { nums: [6,8],   name: 'Arrow of Compassion',                  desc: 'Sincere, protective and deeply considerate of others’ feelings.' },
+      { nums: [4,8],   name: 'Arrow of Stability',                   desc: 'Persistent, trustworthy & thrives in steady, structured environments.' },
+      { nums: [2,6],   name: 'Arrow of Harmony',                     desc: 'Gentle, generous & seeks equality and peaceful relationships.' }
+    ];
+
+    const PLANES_DEF = [
+      { name: 'Physical Plane',   nums: '4, 5',    letters: ['E','D','M','N','V','W'], desc: { Weak: 'Less driven by routine or material practicality.', Average: 'Balanced common sense and ability to stick with tasks.', Strong: 'Highly practical, disciplined & enduring master builder.' } },
+      { name: 'Mental Plane',     nums: '1, 8',    letters: ['A','H','J','Q','S','Z'], desc: { Weak: 'Prefers hunches over cold logic or strict proof.', Average: 'Thinks carefully before deciding; handles complexity well.', Strong: 'Strong logic, reason, fact-finding & leadership ability.' } },
+      { name: 'Emotional Plane',  nums: '2, 3, 6', letters: ['B','C','F','K','L','O','T','X','U'], desc: { Weak: 'Reserved in expressing feelings openly.', Average: 'Healthy sentiment, empathy & creative expression.', Strong: 'Deeply caring, sympathetic, imaginative & expressive.' } },
+      { name: 'Intuitional Plane',nums: '7, 9',    letters: ['G','I','P','R','Y'],     desc: { Weak: 'Practical focus; less drawn to spiritual introspection.', Average: 'Open-minded toward deeper meaning & new perspectives.', Strong: 'Strongly attuned to intuition, philosophy & spirituality.' } }
     ];
 
     const form = document.getElementById('nameForm');
@@ -446,36 +769,46 @@
     const resultSection = document.getElementById('resultSection');
     const totalValueEl = document.getElementById('totalValue');
     const chakraMatchBadge = document.getElementById('chakraMatchBadge');
+    const chakraMeta = document.getElementById('chakraMeta');
     const chakraTableBody = document.getElementById('chakraTableBody');
     const toggleTableBtn = document.getElementById('toggleTableBtn');
     const freqTableWrap = document.getElementById('freqTableWrap');
     const freqGrid = document.getElementById('freqGrid');
 
-    // Render Chakra Table
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
     function renderChakraTable(activeSno = null) {
       chakraTableBody.innerHTML = '';
       CHAKRAS.forEach((c) => {
         const tr = document.createElement('tr');
         tr.style.setProperty('--row-color', c.color);
         if (c.sno === activeSno) tr.classList.add('active-chakra');
-
-        const badge = c.sno === activeSno ? '<span class="match-tag">Closest Match</span>' : '';
+        const badge = c.sno === activeSno ? '<span class="match-tag">Closest</span>' : '';
         tr.innerHTML = `
           <td>${c.sno}</td>
           <td>
             <span class="chakra-name-cell">
               <span class="chakra-dot" style="background:${c.color}; color:${c.color};"></span>
-              ${c.name}${badge}
+              ${c.name} ${badge}
             </span>
           </td>
           <td>${c.freq} Hz</td>
+          <td>${c.element}</td>
+          <td>${c.lord}</td>
         `;
         chakraTableBody.appendChild(tr);
       });
     }
     renderChakraTable();
 
-    // Render Alphabet Reference Chart
     Object.entries(FREQUENCY).forEach(([letter, value]) => {
       const item = document.createElement('div');
       item.className = 'freq-item';
@@ -490,30 +823,29 @@
         : 'Show Alphabet Frequency Chart';
     });
 
+    function reduceNumber(n) {
+      while (n > 9) {
+        n = String(n).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return n;
+    }
+
     function getClosestChakra(total) {
-      return CHAKRAS.reduce((closest, curr) => {
-        return Math.abs(curr.freq - total) < Math.abs(closest.freq - total)
-          ? curr
-          : closest;
-      });
+      return CHAKRAS.reduce((closest, curr) =>
+        Math.abs(curr.freq - total) < Math.abs(closest.freq - total) ? curr : closest
+      );
     }
 
     function animateTotal(target) {
       const duration = 700;
       const startTime = performance.now();
-
       function update(now) {
         const progress = Math.min((now - startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const current = target * eased;
-        totalValueEl.textContent = current.toFixed(2);
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        } else {
-          totalValueEl.textContent = target.toFixed(2);
-        }
+        totalValueEl.textContent = (target * eased).toFixed(2);
+        if (progress < 1) requestAnimationFrame(update);
+        else totalValueEl.textContent = target.toFixed(2);
       }
-
       requestAnimationFrame(update);
     }
 
@@ -531,17 +863,114 @@
 
       errorMsg.style.display = 'none';
 
-      const total = letters.reduce((sum, char) => sum + FREQUENCY[char], 0);
-      const matched = getClosestChakra(total);
+      // 1. Frequency & Chakra
+      const totalFreq = letters.reduce((sum, ch) => sum + FREQUENCY[ch], 0);
+      const matched = getClosestChakra(totalFreq);
 
       chakraMatchBadge.innerHTML = `
         <span class="chakra-dot" style="background:${matched.color}; color:${matched.color};"></span>
-        Nearest Chakra: ${matched.name} (${matched.freq} Hz)
+        Nearest Chakra: ${matched.name} (${matched.sanskrit}) — ${matched.freq} Hz
+      `;
+      chakraMeta.textContent = `Element: ${matched.element} • Associated Lord: ${matched.lord} • Note & Sound: ${matched.note}`;
+      renderChakraTable(matched.sno);
+      animateTotal(totalFreq);
+
+      // 2. Pythagorean & Planes
+      const pythTotal = letters.reduce((sum, ch) => sum + PYTHAGOREAN[ch], 0);
+      const pythSingle = reduceNumber(pythTotal);
+
+      document.getElementById('pythSummary').innerHTML = `
+        <div class="stat-card"><div class="k">Compound Number</div><div class="v">${pythTotal}</div></div>
+        <div class="stat-card"><div class="k">Single Digit (1–9)</div><div class="v">${pythSingle}</div></div>
+        <div class="stat-card"><div class="k">Total Letters</div><div class="v">${letters.length}</div></div>
       `;
 
+      const specialNote = document.getElementById('specialNote');
+      if (pythTotal === 41) {
+        specialNote.style.display = 'block';
+        specialNote.innerHTML = '<strong>Special Name Number 41:</strong> Highlighted as an exceptionally fortunate number linked to multi-talented leadership, lofty ideals, and global reach.';
+      } else {
+        specialNote.style.display = 'none';
+      }
+
+      const planesGrid = document.getElementById('planesGrid');
+      planesGrid.innerHTML = '';
+      PLANES_DEF.forEach(p => {
+        const count = letters.filter(ch => p.letters.includes(ch)).length;
+        let level = 'Average', cls = 'strength-avg';
+        if (count === 0) { level = 'Weak'; cls = 'strength-weak'; }
+        else if (count >= 3) { level = 'Strong'; cls = 'strength-strong'; }
+
+        const card = document.createElement('div');
+        card.className = 'plane-card';
+        card.innerHTML = `
+          <h4>${p.name} (${count}) <span class="strength-pill ${cls}">${level}</span></h4>
+          <p>${p.desc[level]}</p>
+        `;
+        planesGrid.appendChild(card);
+      });
+
+      // 3. 3x3 Grid & Arrows (order: 3-6-9 / 2-5-8 / 1-4-7)
+      const counts = {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+      letters.forEach(ch => counts[PYTHAGOREAN[ch]]++);
+
+      const gridOrder = [
+        {n:3, l:'Thought'}, {n:6, l:'Will'}, {n:9, l:'Action'},
+        {n:2, l:'Emotion'}, {n:5, l:'Freedom'}, {n:8, l:'Power'},
+        {n:1, l:'Ego'},     {n:4, l:'Order'},   {n:7, l:'Analysis'}
+      ];
+      const pythGrid = document.getElementById('pythGrid');
+      pythGrid.innerHTML = '';
+      gridOrder.forEach(cell => {
+        const c = counts[cell.n];
+        const div = document.createElement('div');
+        div.className = 'pyth-cell' + (c > 0 ? ' has-num' : '');
+        div.innerHTML = `
+          <div class="cell-nums">${c > 0 ? String(cell.n).repeat(c) : '—'}</div>
+          <div class="cell-label">${cell.n} · ${cell.l}</div>
+        `;
+        pythGrid.appendChild(div);
+      });
+
+      const foundArrows = ARROWS.filter(a => a.nums.every(n => counts[n] > 0));
+      const arrowList = document.getElementById('arrowList');
+      if (foundArrows.length === 0) {
+        arrowList.innerHTML = '<div class="arrow-item">No full Arrows of Pythagoras formed in this name.</div>';
+      } else {
+        arrowList.innerHTML = foundArrows.map(a =>
+          `<div class="arrow-item"><strong>${a.nums.join('-')} · ${a.name}</strong><br>${a.desc}</div>`
+        ).join('');
+      }
+
+      // 4. Runes & Repetitions
+      const uniqueLetters = [...new Set(letters)];
+      document.getElementById('runeGrid').innerHTML = uniqueLetters.map(ch => `
+        <div class="rune-card">
+          <div class="rune-head">${ch} — ${RUNES[ch].name}</div>
+          <div>${RUNES[ch].meaning}</div>
+        </div>
+      `).join('');
+
+      const letterCounts = {};
+      letters.forEach(ch => letterCounts[ch] = (letterCounts[ch] || 0) + 1);
+      const repeated = Object.entries(letterCounts).filter(([, c]) => c > 1);
+      const repBox = document.getElementById('repBox');
+
+      if (repeated.length === 0) {
+        repBox.innerHTML = '<strong>Alphabet Repetitions:</strong> No repeated letters in this name.';
+      } else {
+        const repNotes = REPETITION_GROUPS
+          .map(g => {
+            const matches = g.letters.filter(ch => (letterCounts[ch] || 0) > 0);
+            const totalRep = matches.reduce((s, ch) => s + letterCounts[ch], 0);
+            return totalRep >= 2 ? `<div><strong>${matches.join(', ')} (${totalRep}×):</strong> ${g.text}</div>` : '';
+          })
+          .filter(Boolean)
+          .join('');
+        repBox.innerHTML = `<strong>Repeated Letters Found:</strong> ${repeated.map(([ch, c]) => `${ch} (${c}×)`).join(', ')}<br><br>${repNotes}`;
+      }
+
       resultSection.classList.add('visible');
-      animateTotal(total);
-      renderChakraTable(matched.sno);
     });
   </script>
 </body>

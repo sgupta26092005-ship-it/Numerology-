@@ -270,6 +270,7 @@
         return;
       }
 
+      localStorage.setItem('numeroName', nameInput.value.trim());
       const uniqueLetters = [...new Set(letters)];
 
       tableWrap.classList.add('visible');
@@ -284,6 +285,12 @@
     }
 
     nameInput.addEventListener('input', render);
+
+    const saved = localStorage.getItem('numeroName');
+    if (saved) {
+      nameInput.value = saved;
+      render();
+    }
   </script>
 </body>
 </html>

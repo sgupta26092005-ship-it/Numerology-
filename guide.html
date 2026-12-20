@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alphabet Guide — Pages 15, 16 & 17</title>
+  <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #1e1b4b;
+      --bg-3: #312e81;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #ec4899;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 48px;
+      color: var(--text-main);
+      background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), #0c4a6e);
+      background-size: 400% 400%;
+      animation: gradientFlow 12s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .page-nav a {
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.45);
+      transition: all 0.2s;
+    }
+
+    .page-nav a:hover {
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .page-nav a.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .controls input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.55);
+      color: #fff;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .controls input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .filter-btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.48);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      padding: 13px 16px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    tbody tr.highlight {
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .alpha-cell {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      width: 90px;
+      white-space: nowrap;
+    }
+
+    .num-cell {
+      width: 80px;
+      text-align: center;
+    }
+
+    .num-badge {
+      display: inline-block;
+      min-width: 30px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.28);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .page-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 540px) {
+      .container { padding: 22px 14px; }
+      thead th, tbody td { padding: 10px 10px; font-size: 0.85rem; }
+      .alpha-cell { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="page-nav">
+      <a href="index.html">1. Frequency & Chakras</a>
+      <a href="planes.html">2. Pythagorean & Planes</a>
+      <a href="grid.html">3. 3×3 Grid & Arrows</a>
+      <a href="traits.html">4. Name Traits</a>
+      <a href="alphabet-guide.html" class="active">5. Pages 15–17 Table</a>
+    </nav>
+
+    <header>
+      <h1>Alphabet Guide — Pages 15, 16 & 17</h1>
+      <p class="subtitle">Complete Alphabet, Number & Description reference table from the PDF</p>
+    </header>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search letter, number (1–9), or keyword (e.g. leader, travel)..."
+        autocomplete="off"
+      />
+      <button type="button" class="filter-btn active" id="btnAll">All A–Z</button>
+      <button type="button" class="filter-btn" id="btnMyName">Highlight / Filter My Name</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Alphabet</th>
+            <th style="text-align:center;">Nos</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const DATA = [
+      // Page 15
+      { ch: 'A', no: 1, page: 15, desc: 'Assertive, aggressive, imposes own thoughts on other person, it pushes the person upwards, leader, original ideas, quick temper, prefers activity.' },
+      { ch: 'B', no: 2, page: 15, desc: 'Introvert, shyness, good team player, gives more than commitment in relationship/partnership, sensitive, cooperative, adjustable, expresses by action, needs outside motivation.' },
+      { ch: 'C', no: 3, page: 15, desc: 'Very good expresser, manipulative, you will never understand realm of feeling, gives attention and seeks it, loves to demonstrate skill in public, slightly tends towards show off.' },
+      { ch: 'D', no: 4, page: 15, desc: 'Practicality, patience, efficiency in life, unorthodox thinking, multiple dimensions to life, brings a new spectrum of thoughts.' },
+      { ch: 'E', no: 5, page: 15, desc: 'Encourages everyone to do well, adaptable, restless, loves to travel, sometimes speaks blunt, speaks to the point. As first vowel, emotional reaction is quick, often repents later, works to make life interesting.' },
+      { ch: 'F', no: 6, page: 15, desc: 'Balance of life, brings harmony, ignores practicalities, friendly, does mimicry as well, responsible, dutiful, often gets attracted towards performing arts.' },
+      { ch: 'G', no: 7, page: 15, desc: 'Communication is excellent, creative potential, encourages spirituality, obstinate, do not bend the thoughts.' },
+      { ch: 'H', no: 8, page: 15, desc: 'Materially powerful, enjoy climbing from bottom, good financial acumen, independent, loves social success, aware of needs of time.' },
+      { ch: 'I', no: 9, page: 15, desc: 'Emotional and independent, knows own strength and weakness, extremely romantic in life, over dramatic, good humanitarian. As first vowel, romantic, idealistic and impractical.' },
+      { ch: 'J', no: 1, page: 15, desc: 'In born leader, loves to take own path, they may start something of own in confidence but needs support of other to finish it, calculative, sometimes go extremely lazy or ignoring personal needs.' },
+      // Page 16
+      { ch: 'K', no: 2, page: 16, desc: 'Inspiration, they act as source of inspiration for others, motivators, they go for perfection, tend to create problems related nervous system.' },
+      { ch: 'L', no: 3, page: 16, desc: 'Magnetic attraction, loving, public speaker, public attention, slightly casual approach, critical, very good planning capability.' },
+      { ch: 'M', no: 4, page: 16, desc: 'Practical, encourages others, logical, calculates pros and cons of all situation, may feel lonely in their own life, serving society without expectation, it also rewards person with good intuition skills.' },
+      { ch: 'N', no: 5, page: 16, desc: 'They enjoy their life whatever they have, they love to be in company of others, social mixing, public recognition, self disciplined to growth path, sometime leaves thing abruptly.' },
+      { ch: 'O', no: 6, page: 16, desc: 'Person emotional, financial planner, self contained, adaptive number, good facial expression.' },
+      { ch: 'P', no: 7, page: 16, desc: 'Intellectually very sharp, deep thinker, interests towards mysticism, very practical, good executor, thinks before spending, they do not like interference in their life, obstinate.' },
+      { ch: 'Q', no: 8, page: 16, desc: 'Gives uniqueness, they have natural magnetism, highly enthusiastic, physical charm, supports for business.' },
+      { ch: 'R', no: 9, page: 16, desc: 'Humanitarian, empathetic, often remain attached to their past event, idealistic, assists others, creative skills are high, conventional.' },
+      { ch: 'S', no: 1, page: 16, desc: 'Ambitious, sets their own goal, own path and strives to achieve that, they often love to be in power, social esteem, a natural attraction with help of voice.' },
+      { ch: 'T', no: 2, page: 16, desc: 'They often sacrifice their interests, person tends to be nervous, they prefer to remain low key, they are very good teacher, loving, they express their wishes with help of writing, drawing, sketching.' },
+      { ch: 'U', no: 3, page: 16, desc: 'Social letter, person is always joyous, they express themselves well, often they tend to self boast, lives in world of imagination, indecisive.' },
+      { ch: 'V', no: 4, page: 16, desc: 'Helps in manifesting wishes, they make very good plans, fortunate, materialistic life is extreme, nervousless.' },
+      // Page 17
+      { ch: 'W', no: 5, page: 17, desc: 'Life is full of ups and equal downs, adaptable, versatile, enjoy their life, popular in own circle.' },
+      { ch: 'X', no: 6, page: 17, desc: 'Gives public recognition but it fades, needs a settled life, they often sacrifice self.' },
+      { ch: 'Y', no: 7, page: 17, desc: 'Spiritual, intellectual, trend setter, build good perception, they are not able to focus on one thing, intuition is strong.' },
+      { ch: 'Z', no: 8, page: 17, desc: 'Recognition, fame, unconventional loves luxury and power.' }
+    ];
+
+    const tableBody = document.getElementById('tableBody');
+    const searchInput = document.getElementById('searchInput');
+    const btnAll = document.getElementById('btnAll');
+    const btnMyName = document.getElementById('btnMyName');
+
+    let filterMyName = false;
+    const savedName = (localStorage.getItem('numeroName') || '').toUpperCase();
+    const nameLetters = new Set(savedName.match(/[A-Z]/g) || []);
+
+    if (nameLetters.size > 0) {
+      btnMyName.textContent = `My Name Only (${savedName})`;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = DATA.filter(item => {
+        if (filterMyName && nameLetters.size > 0 && !nameLetters.has(item.ch)) return false;
+        if (!q) return true;
+        return (
+          item.ch.toLowerCase().includes(q) ||
+          String(item.no) === q ||
+          `p${item.page}` === q ||
+          `page ${item.page}` === q ||
+          item.desc.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="3" class="empty-msg">No matching letters found.</td></tr>';
+        return;
+      }
+
+      tableBody.innerHTML = filtered.map(item => `
+        <tr class="${nameLetters.has(item.ch) ? 'highlight' : ''}">
+          <td class="alpha-cell">${item.ch}<span class="page-tag">P.${item.page}</span></td>
+          <td class="num-cell"><span class="num-badge">${item.no}</span></td>
+          <td>${item.desc}</td>
+        </tr>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', render);
+
+    btnAll.addEventListener('click', () => {
+      filterMyName = false;
+      btnAll.classList.add('active');
+      btnMyName.classList.remove('active');
+      render();
+    });
+
+    btnMyName.addEventListener('click', () => {
+      filterMyName = true;
+      btnMyName.classList.add('active');
+      btnAll.classList.remove('active');
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
